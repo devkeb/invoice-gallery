@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "Invoice Gallery",
+    "slug": "invoice-gallery",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "platforms": ["ios"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.invoicegallery.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Invoice Gallery uses your camera to scan invoices and receipts.",
+        "NSPhotoLibraryUsageDescription": "Invoice Gallery lets you select invoice and receipt photos from your library."
+      }
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Select an invoice or receipt to add it to your gallery.",
+          "cameraPermission": "Take a photo of an invoice or receipt to scan it.",
+          "microphonePermission": false
+        }
+      ]
+    ]
+  }
+}
