@@ -1,0 +1,117 @@
+Invoice Gallery
+
+A. Expenses
+	1. Apple Developer Program membership - ₱5,800–₱6,000 annually
+		a. Valid for iPhone/iPad App Store and the Mac App Store
+		b. Register it as Individual Developer
+
+	2. The $25–$50/month RDS PostgreSQL estimate is not tied to a fixed traffic allowance. 
+	It generally represents a small instance such as db.t4g.micro or db.t4g.small.
+
+B. Marketing
+	1. Make it part of your daily life - "I track my expenses using the Invoice Gallery"
+	2. Adulting 101 -  Track my expenses
+	3. As a young business owner, I monitor every expense using just 1 phone and an App	
+	4. Bermonths are on their way, this is how I set up my Invoice Gallery App
+	5. Property owners - I recently renovated one of my rental properties, 
+					and I call this project "Ryokan-Inspired Guest Room"
+					under the app - Makati Branch, renovation - Ryokan Inspired Guest Room
+	6. Marketing idea - financial literacy - educate
+
+C. Feature Plans
+	1. Free tier
+		a. 10 invoice scans per month
+		b. Local storage
+		c. With Advertisements
+		d. Cloud backup
+		e. Automatic supplier, date and amount detection
+		f. Search and expense reports
+		g. Document scanning or perspective correction
+		h. add folder locally to store the images
+
+	2. Pro Plan– example pricing
+		a. ₱99 per month
+		b. ₱799 per year
+		c. Unlimited scanning
+		d. No Advertisements
+		e. Cloud backup
+		f. Automatic supplier, date and amount detection
+		g. Search and expense reports
+		h. Document scanning or perspective correction
+		i. Add folder locally to store the images
+
+	3. Desktop App 
+		a. Mirror features from the phone
+		b. Yearly Payment of P799
+		c. Feature also for Income (Picture and Scan)
+		d. API integration
+
+	| Platform          | Data available                                         | Accessibility                                                       |
+	| ----------------- | ------------------------------------------------------ | ------------------------------------------------------------------- |
+	| **WooCommerce**   | Orders, products, customers, refunds and reports       | Easiest; store owner generates API keys                             |
+	| **Shopify**       | Orders, products, customers, payments and fulfillment  | Good documentation; uses OAuth or custom-app authorization          |
+	| **BigCommerce**   | Orders, products, transactions and refunds             | Developer-friendly REST and GraphQL APIs                            |
+	| **Wix eCommerce** | Orders, products, payments and receipts                | Available to site owners and authorized apps                        |
+	| **Shopee**        | Shop orders, products, promotions and logistics        | Requires Shopee Open Platform registration and shop authorization   |
+	| **Lazada**        | Orders, order items, products, returns and fulfillment | Requires Lazada Open Platform registration and seller authorization |
+	| **TikTok Shop**   | Orders, products, fulfillment and seller information   | Requires Partner Center registration, permissions and app review    |
+	| **Amazon**        | Orders, payments, reports, products and shipments      | Powerful but has stricter approval and security requirements        |
+
+	4. Feature also for Income
+		a. (Picture and Scan)
+		b. Can also receive from API - shopee, lazada, and meta, website, etc
+
+D. Future Plan
+	1. Make an App for Android
+		a. The problem is - how do we use features like Text Detection built in on iPhones.
+	2. Build on windows OS (sell on Microsoft Store)
+		a. this is Paid version
+		b. determine pricing - should be yearly
+		c. is it justifyable to price is as yearly?
+	3. Build the App in MacOS
+		a. this is Paid version
+		b. determine pricing - should be yearly
+		c. is it justifyable to price is as yearly?
+	4. Register the app as diverstronic software in App Store
+	5. Extract the prices for Best Price website
+
+E. Target User
+
+Small-business owners			Track monthly expenses and prepare records for bookkeeping
+Sole proprietors				Organize receipts for BIR filing and expense monitoring
+Bookkeepers/accountants			Export client transactions to Excel or CSV
+Freelancers and professionals	Monitor business expenses and prepare tax records
+Online sellers					Track supplies, shipping, advertising, and inventory purchases
+Sales representatives			Prepare reimbursement and liquidation reports
+Resort, restaurant, 			Summarize food, utility, maintenance, and supplier expenses
+or event operators	
+Property owners					Track repairs, utilities, and operating costs
+NGOs and project teams			Document project expenses and create monthly reports
+
+E. Bestprice.ph
+
+The safest approach is to collect prices manually or 
+from your own purchase receipts, 
+identify the date and branch clearly, 
+avoid store logos, 
+and ask permission before photographing every shelf. 
+If this will become a commercial or monetized website, 
+having a Philippine IP or technology lawyer review 
+the collection method and terms before launch would be sensible.
+
+	1. Features
+		a. there is a feature stating the lowest among the city
+		b. can identify which store has the lowest price within the nearest locations
+		c. Can promote branches where the lowest prices
+
+	2. Build an app
+		a. That is able to provide quotation for your grocery run
+
+F.) How to make sure data in iphone app is read by the developer? Like the prices and stores?
+    How is mirroring possible? Windows to iphone?
+	1.) Customer authentication, such as Sign in with Apple.
+	2.) A hosted database, such as PostgreSQL or Supabase.
+	3.) An authenticated API for submitting invoices.
+	4.) Optional private cloud storage for receipt images.
+	5.) An admin dashboard with role-based access.
+	6.) Customer consent, privacy notice, deletion controls, and encrypted HTTPS connections.

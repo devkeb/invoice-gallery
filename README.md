@@ -31,6 +31,24 @@ npm start
 
 Scan the QR code using the iPhone Camera app and open it in Expo Go.
 
+## Perspective-corrected document scanning
+
+The **Scan and flatten receipt** button uses Apple VisionKit to detect the paper,
+correct its perspective, and improve readability. Because VisionKit is a native
+module, this feature is not available in Expo Go. Create a development build:
+
+```powershell
+eas build --platform ios --profile development
+```
+
+Install that build on the registered iPhone, then run Metro for it:
+
+```powershell
+npx expo start --dev-client
+```
+
+The **Choose from Photos** flow can still be used without the native scanner.
+
 ## Production iPhone build
 
 Install EAS CLI, sign in, and create an iOS build:

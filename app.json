@@ -5,7 +5,9 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "platforms": ["ios"],
+    "platforms": [
+      "ios"
+    ],
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.invoicegallery.app",
@@ -22,7 +24,8 @@
           "cameraPermission": "Take a photo of an invoice or receipt to scan it.",
           "microphonePermission": false
         }
-      ]
+      ],
+      "react-native-document-scanner-plugin"
     ]
   }
 }

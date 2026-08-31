@@ -22,17 +22,7 @@ export default function App() {
   useEffect(() => { loadInvoices().then(setInvoices); }, []);
   const total = useMemo(() => invoices.reduce((sum, item) => sum + (Number(item.amount.replace(/,/g, '')) || 0), 0), [invoices]);
 
-  async function chooseImage(source: 'camera' | 'library') {
-    if (source === 'camera') {
-      const permission = await ImagePicker.requestCameraPermissionsAsync();
-      if (!permission.granted) return Alert.alert('Camera access needed', 'Allow camera access in Settings to scan receipts.');
-    }
-    const result = source === 'camera'
-      ? await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.85 })
-      : await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.85 });
-    if (result.canceled || !result.assets[0]) return;
-
-    const uri = result.assets[0].uri;
+  async function reviewImage(uri: string) {
     setImageUri(uri); setForm(empty); setScreen('review'); setScanning(true);
     try {
       setForm(await extractInvoice(uri));
@@ -43,11 +33,31 @@ export default function App() {
     }
   }
 
+  async function scanReceipt() {
+    try {
+      const { default: DocumentScanner } = await import('react-native-document-scanner-plugin');
+      const { scannedImages } = await DocumentScanner.scanDocument({
+        croppedImageQuality: 90,
+      });
+      if (scannedImages?.length) await reviewImage(scannedImages[0]);
+    } catch (error) {
+      Alert.alert('Scanner unavailable', error instanceof Error ? error.message : 'The document scanner could not start.');
+    }
+  }
+
+  async function chooseFromLibrary() {
+    const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.85 });
+    if (!result.canceled && result.assets[0]) await reviewImage(result.assets[0].uri);
+  }
+
   async function save() {
     if (!form.seller.trim() || !form.amount.trim() || !form.date.trim()) {
       return Alert.alert('Missing details', 'Enter the seller, amount, and date before saving.');
     }
-    const next: Invoice[] = [{ ...form, id: `${Date.now()}`, imageUri, createdAt: new Date().toISOString() }, ...invoices];
+    const next: Invoice[] = [{
+      sellerAddress: '', itemName: '', quantity: 1, ...form,
+      id: `${Date.now()}`, imageUri, createdAt: new Date().toISOString(),
+    }, ...invoices];
     setInvoices(next); await saveInvoices(next); setScreen('gallery');
   }
 
@@ -65,8 +75,8 @@ export default function App() {
           <View style={styles.heroIcon}><Text style={styles.heroIconText}>⌁</Text></View>
           <Text style={styles.heroTitle}>Turn paper into clarity.</Text>
           <Text style={styles.heroCopy}>Capture a receipt and we’ll pull out the seller, total, and date for you.</Text>
-          <Pressable style={styles.primary} onPress={() => chooseImage('camera')}><Text style={styles.primaryText}>Take a photo</Text></Pressable>
-          <Pressable style={styles.secondary} onPress={() => chooseImage('library')}><Text style={styles.secondaryText}>Choose from Photos</Text></Pressable>
+          <Pressable style={styles.primary} onPress={scanReceipt}><Text style={styles.primaryText}>Scan and flatten receipt</Text></Pressable>
+          <Pressable style={styles.secondary} onPress={chooseFromLibrary}><Text style={styles.secondaryText}>Choose from Photos</Text></Pressable>
         </View>
         <View style={styles.row}><Text style={styles.sectionTitle}>Recent scans</Text><Pressable onPress={() => setScreen('gallery')}><Text style={styles.link}>See all</Text></Pressable></View>
         {invoices.length === 0 ? <View style={styles.emptyCard}><Text style={styles.emptyTitle}>Nothing scanned yet</Text><Text style={styles.muted}>Your latest invoices will appear here.</Text></View> : invoices.slice(0, 3).map(item => <InvoiceRow key={item.id} item={item} />)}
