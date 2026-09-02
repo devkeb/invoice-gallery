@@ -38,7 +38,18 @@ http.createServer(async (req, res) => {
         input: [{
           role: 'user',
           content: [
-            { type: 'input_text', text: 'Read this invoice or receipt. Return seller, total amount, ISO 4217 currency, and invoice date as YYYY-MM-DD. Use empty strings when unknown.' },
+            {
+              type: 'input_text',
+              text: [
+                'Read this invoice or receipt and extract every purchased product or service line.',
+                'For itemNumber, use the printed line number, SKU, or product code when present; otherwise use its 1-based order.',
+                'Return quantity, unit price, and the printed line subtotal for every item.',
+                'When quantity is 1 and the line prints only one item amount, use that amount for both unitPrice and lineSubtotal instead of leaving either field empty.',
+                'Do not treat tax, tender, payment, change, receipt subtotal, or receipt total as purchased items.',
+                'Return the receipt subtotal, final total amount, ISO 4217 currency, and invoice date as YYYY-MM-DD.',
+                'Return monetary values as decimal strings without currency symbols. Use empty strings and an empty items array when unknown.',
+              ].join(' '),
+            },
             { type: 'input_image', image_url: `data:image/jpeg;base64,${image.toString('base64')}` },
           ],
         }],
@@ -50,10 +61,28 @@ http.createServer(async (req, res) => {
             schema: {
               type: 'object',
               properties: {
-                seller: { type: 'string' }, amount: { type: 'string' },
-                currency: { type: 'string' }, date: { type: 'string' },
+                seller: { type: 'string' },
+                items: {
+                  type: 'array',
+                  items: {
+                    type: 'object',
+                    properties: {
+                      itemNumber: { type: 'string' },
+                      itemName: { type: 'string' },
+                      quantity: { type: 'string' },
+                      unitPrice: { type: 'string' },
+                      lineSubtotal: { type: 'string' },
+                    },
+                    required: ['itemNumber', 'itemName', 'quantity', 'unitPrice', 'lineSubtotal'],
+                    additionalProperties: false,
+                  },
+                },
+                subtotal: { type: 'string' },
+                amount: { type: 'string' },
+                currency: { type: 'string' },
+                date: { type: 'string' },
               },
-              required: ['seller', 'amount', 'currency', 'date'],
+              required: ['seller', 'items', 'subtotal', 'amount', 'currency', 'date'],
               additionalProperties: false,
             },
           },

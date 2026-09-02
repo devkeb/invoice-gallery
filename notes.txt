@@ -7,6 +7,8 @@ A. Expenses
 
 	2. The $25–$50/month RDS PostgreSQL estimate is not tied to a fixed traffic allowance. 
 	It generally represents a small instance such as db.t4g.micro or db.t4g.small.
+	
+	3. EAS Starter: $19/month with build credits.
 
 B. Marketing
 	1. Make it part of your daily life - "I track my expenses using the Invoice Gallery"
@@ -17,6 +19,8 @@ B. Marketing
 					and I call this project "Ryokan-Inspired Guest Room"
 					under the app - Makati Branch, renovation - Ryokan Inspired Guest Room
 	6. Marketing idea - financial literacy - educate
+	7. Serve as your price list, check prices
+	8. This is my business partner and no it is not a human. 
 
 C. Feature Plans
 	1. Free tier
@@ -115,3 +119,10 @@ F.) How to make sure data in iphone app is read by the developer? Like the price
 	4.) Optional private cloud storage for receipt images.
 	5.) An admin dashboard with role-based access.
 	6.) Customer consent, privacy notice, deletion controls, and encrypted HTTPS connections.
+	
+	
+	
+	** when availed Apple Developer, can we test it first just to set up the log in but not abel to download it by other users?
+	** can we limit it to philippine download only?
+	** can we add shopee invoices?
+	** pricing - P249 with credits included
